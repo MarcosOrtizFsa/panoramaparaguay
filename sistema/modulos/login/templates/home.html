@@ -1,0 +1,25 @@
+<section class="login-page" aria-labelledby="login-title">
+  <div class="login-card" id="content_registrate">
+    <h1 id="login-title" class="login-title">Acceso al portal</h1>
+    <p class="login-description">Ingresá con tu usuario y clave.</p>
+
+    <form id="form-login" class="login-form" method="post" autocomplete="on">
+      <input type="hidden" name="csrf_token" value="{csrf_token}">
+
+      <div class="login-field">
+        <label for="login-usuario">Usuario</label>
+        <input type="text" id="login-usuario" name="usuario" value="{usu}" maxlength="40" autocomplete="username" required autofocus>
+      </div>
+
+      <div class="login-field">
+        <label for="login-clave">Clave</label>
+        <input type="password" id="login-clave" name="clave" maxlength="128" autocomplete="current-password" required>
+      </div>
+
+      <div id="login-mensaje" class="login-message" role="alert" aria-live="polite" hidden></div>
+      <button class="login-button" type="submit">Ingresar</button>
+    </form>
+
+    <a class="login-back" href="../">Volver a la portada</a>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<main class="public-home" data-csrf="{CSRF_TOKEN}">
+  <section class="public-hero">
+    <div class="public-container">
+      <span class="public-eyebrow">Panorama Paraguay</span>
+      <h1>Las noticias que ayudan a comprender nuestro país</h1>
+      <p>Actualidad, historias y protagonistas de Paraguay.</p>
+    </div>
+  </section>
+
+  <section class="public-news" aria-labelledby="ultimas-noticias">
+    <div class="public-container">
+      <div class="public-section-heading">
+        <span class="public-eyebrow">Actualidad</span>
+        <h2 id="ultimas-noticias">Últimas noticias</h2>
+      </div>
+
+      <div class="public-news-grid">
+        <!-- BEGIN NOTICIA -->
+        <article class="public-news-card {NOTICIA_ESTADO_CLASE}">
+          <a href="{NOTICIA_URL}" aria-label="Leer {NOTICIA_TITULO}">
+            <img class="public-news-image" src="{NOTICIA_IMAGEN}" alt="{NOTICIA_IMAGEN_ALT}" loading="lazy">
+          </a>
+          <div class="public-news-content">
+            <span class="public-news-kicker">{NOTICIA_VOLANTA}</span>
+            <h3><a class="public-news-title" href="{NOTICIA_URL}">{NOTICIA_TITULO}</a></h3>
+            <p>{NOTICIA_BAJADA}</p>
+            <div class="public-news-actions {ADMIN_CONTROLES_CLASE}" aria-label="Administrar noticia">
+              <button class="news-action news-action-edit" type="button" title="Editar noticia" aria-label="Editar noticia" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.25V20h2.75L17.81 8.94l-2.75-2.75L4 17.25Zm16.71-10.04a1 1 0 0 0 0-1.42l-2.5-2.5a1 1 0 0 0-1.42 0l-1.73 1.73 2.75 2.75 1.9-1.56Z"/></svg>
+              </button>
+              <button class="news-action news-action-state js-noticia-accion" type="button" data-accion="estado" data-id="{NOTICIA_ID}" title="{NOTICIA_ESTADO_ACCION}" aria-label="{NOTICIA_ESTADO_ACCION}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3h-2v10h2V3Zm4.83 2.17-1.42 1.42A7 7 0 1 1 7.59 6.6L6.17 5.17a9 9 0 1 0 11.66 0Z"/></svg>
+              </button>
+              <button class="news-action news-action-delete js-noticia-accion" type="button" data-accion="eliminar" data-id="{NOTICIA_ID}" title="Eliminar noticia" aria-label="Eliminar noticia">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12Zm3.46-7.12 1.42-1.42L12 11.59l1.12-1.13 1.42 1.42L13.41 13l1.13 1.12-1.42 1.42L12 14.41l-1.12 1.13-1.42-1.42L10.59 13l-1.13-1.12ZM15.5 4l-1-1h-5l-1 1H5v2h14V4h-3.5Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+        <!-- END NOTICIA -->
+      </div>
+
+      <p class="public-empty {SIN_NOTICIAS_CLASE}">Todavía no hay noticias publicadas.</p>
+    </div>
+  </section>
+</main>

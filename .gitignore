@@ -1,0 +1,21 @@
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+
+# Archivos generados por usuarios
+/archivos/
+/image/uploads/
+
+# Sesiones, temporales y registros
+sess_*
+*.log
+*.tmp
+*.temp
+
+# Herramientas y sistema operativo
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/

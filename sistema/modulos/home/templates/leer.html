@@ -1,0 +1,72 @@
+<main class="note-page" data-note-id="{NOTICIA_ID}" data-csrf="{CSRF_TOKEN}">
+  <div class="note-container">
+    <a class="note-back" href="../">← Volver a la portada</a>
+
+    <div class="note-status {ESTADO_CLASE}" role="status">{ESTADO_MENSAJE}</div>
+
+    <article class="note-article {NOTICIA_CLASE}">
+      <header class="note-header">
+        <span class="note-kicker">{NOTICIA_VOLANTA}</span>
+        <h1>{NOTICIA_TITULO}</h1>
+        <p class="note-lead">{NOTICIA_BAJADA}</p>
+        <div class="note-meta">{NOTICIA_SECCION} · {NOTICIA_FECHA}</div>
+      </header>
+
+      <div class="note-gallery {GALERIA_CLASE}">
+        <!-- BEGIN IMAGEN -->
+        <figure><img src="{IMAGEN_URL}" alt="{IMAGEN_ALT}" loading="lazy"><figcaption>{IMAGEN_EPIGRAFE}</figcaption></figure>
+        <!-- END IMAGEN -->
+      </div>
+
+      <div class="note-body">{NOTICIA_TEXTO}</div>
+
+      <div class="note-videos {VIDEOS_CLASE}">
+        <!-- BEGIN VIDEO -->
+        <div class="note-video"><iframe src="{VIDEO_URL}" title="Video de la noticia" loading="lazy" allowfullscreen></iframe></div>
+        <!-- END VIDEO -->
+      </div>
+
+      <section class="note-files {ARCHIVOS_CLASE}" aria-labelledby="archivos-titulo">
+        <h2 id="archivos-titulo">Archivos adjuntos</h2>
+        <ul>
+          <!-- BEGIN ARCHIVO -->
+          <li><a href="{ARCHIVO_URL}" target="_blank" rel="noopener">{ARCHIVO_NOMBRE}</a></li>
+          <!-- END ARCHIVO -->
+        </ul>
+      </section>
+    </article>
+
+    <aside class="note-admin {ADMIN_CLASE}" aria-labelledby="administrar-noticia">
+      <h2 id="administrar-noticia">Administrar noticia</h2>
+
+      <form id="form-noticia-editar" class="note-admin-form">
+        <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}">
+        <input type="hidden" name="id_system_10" value="{NOTICIA_ID}">
+        <label>Volanta<input type="text" name="system_10_volanta" maxlength="120" value="{FORM_VOLANTA}"></label>
+        <label>Título<input type="text" name="system_10_titulo" maxlength="240" value="{FORM_TITULO}" required></label>
+        <label>Bajada<textarea name="system_10_bajada" rows="3" required>{FORM_BAJADA}</textarea></label>
+        <label>Texto completo<textarea name="system_10_texto" rows="12" required>{FORM_TEXTO}</textarea></label>
+        <label>Sección<input type="text" name="system_10_seccion" maxlength="120" value="{FORM_SECCION}"></label>
+        <button type="submit">Guardar cambios</button>
+        <div class="note-admin-message" role="status" aria-live="polite"></div>
+      </form>
+
+      <form id="form-noticia-archivo" class="note-admin-form" enctype="multipart/form-data">
+        <h3>Agregar fotos o archivos</h3>
+        <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}">
+        <input type="file" name="recursos[]" multiple required accept="image/jpeg,image/png,image/gif,image/webp,.pdf,.txt,.csv,.zip,.docx,.xlsx">
+        <button type="submit">Subir recursos</button>
+        <div class="note-admin-message" role="status" aria-live="polite"></div>
+      </form>
+
+      <form id="form-noticia-video" class="note-admin-form">
+        <h3>Agregar video de YouTube</h3>
+        <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}">
+        <input type="hidden" name="id_system_10" value="{NOTICIA_ID}">
+        <label>URL del video<input type="url" name="system_09_url" placeholder="https://www.youtube.com/watch?v=..." required></label>
+        <button type="submit">Agregar video</button>
+        <div class="note-admin-message" role="status" aria-live="polite"></div>
+      </form>
+    </aside>
+  </div>
+</main>

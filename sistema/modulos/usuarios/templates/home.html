@@ -1,0 +1,74 @@
+<section class="users-module" data-csrf="{CSRF_TOKEN}">
+  <header class="users-header">
+    <div><span class="public-eyebrow">Administración</span><h1>Usuarios del sistema</h1></div>
+    <button class="users-primary js-usuario-nuevo {PUEDE_AGREGAR_CLASE}" type="button">Nuevo usuario</button>
+  </header>
+
+  <div class="users-message" id="usuarios-mensaje" role="status" aria-live="polite"></div>
+
+  <div class="users-layout">
+    <div class="users-list-card">
+      <div class="users-table-wrap">
+        <table class="users-table">
+          <thead><tr><th>Nombre y apellido</th><th>Usuario</th><th>Tipo</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <!-- BEGIN USUARIO -->
+            <tr class="{USUARIO_FILA_CLASE}">
+              <td><strong>{USUARIO_NOMBRE}</strong><small>{USUARIO_EMAIL}</small></td>
+              <td>{USUARIO_LOGIN}</td><td>{USUARIO_TIPO}</td><td><span class="users-status {USUARIO_ESTADO_CLASE}">{USUARIO_ESTADO}</span></td>
+              <td><div class="users-actions">
+                <button type="button" class="user-action js-usuario-editar {PUEDE_MODIFICAR_CLASE}" data-id="{USUARIO_ID}" title="Editar" aria-label="Editar">✎</button>
+                <button type="button" class="user-action js-usuario-estado {PUEDE_ESTADO_CLASE}" data-id="{USUARIO_ID}" title="{USUARIO_ESTADO_ACCION}" aria-label="{USUARIO_ESTADO_ACCION}">◉</button>
+                <button type="button" class="user-action js-usuario-permisos {PUEDE_PERMISOS_CLASE}" data-id="{USUARIO_ID}" title="Permisos" aria-label="Permisos">⚿</button>
+                <button type="button" class="user-action user-action-delete js-usuario-eliminar {PUEDE_BORRAR_CLASE} {USUARIO_PROTEGIDO_CLASE}" data-id="{USUARIO_ID}" title="Eliminar" aria-label="Eliminar">×</button>
+              </div></td>
+            </tr>
+            <!-- END USUARIO -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside class="users-form-card {FORM_CLASE}" id="usuario-form-panel">
+      <h2>{FORM_TITULO}</h2>
+      <form id="form-usuario">
+        <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}"><input type="hidden" name="id_system_03" value="{FORM_ID}">
+        <label>Nombre<input name="system_04_nombre" maxlength="240" value="{FORM_NOMBRE}" required></label>
+        <label>Apellido<input name="system_04_apellido" maxlength="240" value="{FORM_APELLIDO}" required></label>
+        <label>Correo electrónico<input type="email" name="system_04_email" maxlength="60" value="{FORM_EMAIL}"></label>
+        <label>Usuario<input name="system_03_usuario" maxlength="11" value="{FORM_USUARIO}" required></label>
+        <label>Clave<input type="password" name="system_03_clave" maxlength="128" autocomplete="new-password" {FORM_CLAVE_REQUERIDA}><small>{FORM_CLAVE_AYUDA}</small></label>
+        <label>Tipo de usuario<select name="rela_system_07" required>
+          <!-- BEGIN ROL --><option value="{ROL_ID}" {ROL_SELECCIONADO}>{ROL_NOMBRE}</option><!-- END ROL -->
+        </select></label>
+        <button class="users-primary" type="submit">Guardar usuario</button>
+      </form>
+    </aside>
+  </div>
+
+  <section class="users-permissions-card {PERMISOS_CLASE}" id="usuarios-permisos-panel">
+    <div class="users-permissions-heading"><div><span class="public-eyebrow">Accesos</span><h2>Permisos de {PERMISOS_USUARIO}</h2></div><button type="button" class="js-permisos-cerrar">Cerrar</button></div>
+    <form id="form-usuario-permisos">
+      <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}"><input type="hidden" name="id_system_03" value="{PERMISOS_USUARIO_ID}">
+      <div class="users-table-wrap"><table class="users-table permissions-table">
+        <thead><tr><th>Módulo</th><th>Acceso</th><th>Agregar</th><th>Borrar</th><th>Modificar</th><th>Estado</th><th>Verificar</th><th>Subir</th><th>Descargar</th><th>Imprimir</th></tr></thead>
+        <tbody>
+          <!-- BEGIN MODULO -->
+          <tr><td>{MODULO_NOMBRE}</td>
+            <td><input type="checkbox" name="permiso[{MODULO_ID}][acceso]" value="1" {CHECK_ACCESO}></td>
+            <td><input type="checkbox" name="permiso[{MODULO_ID}][A]" value="1" {CHECK_A}></td>
+            <td><input type="checkbox" name="permiso[{MODULO_ID}][B]" value="1" {CHECK_B}></td>
+            <td><input type="checkbox" name="permiso[{MODULO_ID}][M]" value="1" {CHECK_M}></td>
+            <td><input type="checkbox" name="permiso[{MODULO_ID}][E]" value="1" {CHECK_E}></td>
+            <td><input type="checkbox" name="permiso[{MODULO_ID}][V]" value="1" {CHECK_V}></td>
+            <td><input type="checkbox" name="permiso[{MODULO_ID}][S]" value="1" {CHECK_S}></td>
+            <td><input type="checkbox" name="permiso[{MODULO_ID}][D]" value="1" {CHECK_D}></td>
+            <td><input type="checkbox" name="permiso[{MODULO_ID}][I]" value="1" {CHECK_I}></td>
+          </tr>
+          <!-- END MODULO -->
+        </tbody>
+      </table></div>
+      <button class="users-primary" type="submit">Guardar permisos</button>
+    </form>
+  </section>
+</section>

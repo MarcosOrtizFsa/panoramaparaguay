@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <base href="{dir_base}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#071a33">
+  <meta name="keywords" content="{system_08_keywords}">
+  <meta name="description" content="{system_08_descripcion_site}">
+  {script}
+  <link rel="stylesheet" href="../css/load.css">
+  <link rel="stylesheet" href="../css/estilos_codex.css">
+  <script src="../scripts/ajax.js"></script>
+  <script src="../scripts/admin.js"></script>
+  <script src="../scripts/jquery-1.7.1.js"></script>
+  <script src="../scripts/load.js"></script>
+  <script src="../scripts/uploader.js"></script>
+  <script src="../scripts/js_codex.js"></script>
+  <script src="../scripts/login.js"></script>
+  <script src="../scripts/home.js"></script>
+  <script src="../scripts/nota.js"></script>
+  <script src="../scripts/usuarios.js"></script>
+  <title>{system_08_titulo_site}</title>
+</head>
+<body onload="{cargar_inicial}">
+  <a class="site-skip" href="#content_seccion">Saltar al contenido</a>
+  <div id="carga_page" class="hide" aria-hidden="true"></div>
+  <div id="preload" class="hide" aria-hidden="true"></div>
+
+  <div class="site-topline">
+    <div class="site-shell"><span>Información clara. Mirada paraguaya.</span><time id="site-date"></time></div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-shell site-header-main">
+      <a class="site-brand" href="../" aria-label="Panorama Paraguay, portada">
+        <span class="site-brand-mark">PP</span>
+        <span class="site-brand-name"><strong>Panorama</strong><small>Paraguay</small></span>
+      </a>
+      <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menú</button>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul id="site-menu">{print_menu}</ul>
+      </nav>
+    </div>
+  </header>
+
+  <div id="content_seccion" tabindex="-1"></div>
+
+  <footer class="site-footer">
+    <div class="site-shell site-footer-grid">
+      <div><span class="site-footer-brand">Panorama Paraguay</span><p>Noticias, contexto y protagonistas de nuestro país.</p></div>
+      <div><strong>Panorama PY</strong><a href="../">Portada</a><a href="../login">Acceso</a></div>
+    </div>
+    <div class="site-shell site-footer-bottom">© Panorama Paraguay · Información con identidad.</div>
+  </footer>
+
+  <script src="../scripts/layout.js"></script>
+</body>
+</html>
