@@ -16,7 +16,7 @@ if ($id === false || !preg_match('~(?:youtube\.com/(?:watch\?v=|embed/)|youtu\.b
 $url = 'https://www.youtube.com/watch?v=' . $video[1];
 $config = app_db()->one('SELECT rela_system_06 FROM system_08_configuracion LIMIT 1');
 $idSala = (int) ($config['rela_system_06'] ?? 0);
-$noticia = app_db()->one('SELECT id_system_10 FROM system_10_noticias WHERE id_system_10 = ? AND rela_system_06 = ?', 'ii', [(int) $id, $idSala]);
+$noticia = app_db()->one('SELECT id_system_10 FROM system_10_textos WHERE id_system_10 = ? AND rela_system_06 = ?', 'ii', [(int) $id, $idSala]);
 if ($noticia === null) app_json(['ok' => false, 'message' => 'La noticia no existe.'], 404);
 
 $usuario = app_user();

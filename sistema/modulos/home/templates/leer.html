@@ -9,7 +9,7 @@
         <span class="note-kicker">{NOTICIA_VOLANTA}</span>
         <h1>{NOTICIA_TITULO}</h1>
         <p class="note-lead">{NOTICIA_BAJADA}</p>
-        <div class="note-meta">{NOTICIA_SECCION} · {NOTICIA_FECHA}</div>
+        <div class="note-meta">{NOTICIA_MODO} · {NOTICIA_SECCION} · {NOTICIA_FECHA}</div>
       </header>
 
       <div class="note-gallery {GALERIA_CLASE}">
@@ -46,7 +46,16 @@
         <label>Título<input type="text" name="system_10_titulo" maxlength="240" value="{FORM_TITULO}" required></label>
         <label>Bajada<textarea name="system_10_bajada" rows="3" required>{FORM_BAJADA}</textarea></label>
         <label>Texto completo<textarea name="system_10_texto" rows="12" required>{FORM_TEXTO}</textarea></label>
-        <label>Sección<input type="text" name="system_10_seccion" maxlength="120" value="{FORM_SECCION}"></label>
+        <label>Modo de texto
+          <select name="rela_system_11" id="noticia-modo" required>
+            <!-- BEGIN MODO --><option value="{MODO_ID}" {MODO_SELECCIONADO}>{MODO_NOMBRE}</option><!-- END MODO -->
+          </select>
+        </label>
+        <label>Sección
+          <select name="rela_system_12" id="noticia-seccion" required>
+            <!-- BEGIN SECCION --><option value="{SECCION_ID}" data-modo="{SECCION_MODO_ID}" {SECCION_SELECCIONADA}>{SECCION_NOMBRE}</option><!-- END SECCION -->
+          </select>
+        </label>
         <button type="submit">Guardar cambios</button>
         <div class="note-admin-message" role="status" aria-live="polite"></div>
       </form>

@@ -56,4 +56,37 @@
         .catch(function (error) { mensaje(formulario, error.message, true); boton.disabled = false; });
     }
   });
+
+  document.addEventListener('change', function (event) {
+    if (event.target.id !== 'noticia-modo') return;
+    var modo = event.target.value;
+    event.target.setAttribute('data-filtered-mode', modo);
+    var seccion = document.getElementById('noticia-seccion');
+    if (!seccion) return;
+    var primera = null;
+    Array.prototype.forEach.call(seccion.options, function (opcion) {
+      var visible = opcion.getAttribute('data-modo') === modo;
+      opcion.hidden = !visible;
+      opcion.disabled = !visible;
+      if (visible && primera === null) primera = opcion;
+    });
+    if (!seccion.selectedOptions.length || seccion.selectedOptions[0].disabled) {
+      seccion.value = primera ? primera.value : '';
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var modo = document.getElementById('noticia-modo');
+    if (modo) modo.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
+  var contenedor = document.getElementById('content_seccion');
+  if (contenedor && window.MutationObserver) {
+    new MutationObserver(function () {
+      var modo = document.getElementById('noticia-modo');
+      if (modo && modo.getAttribute('data-filtered-mode') !== modo.value) {
+        modo.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }).observe(contenedor, { childList: true, subtree: true });
+  }
 }());

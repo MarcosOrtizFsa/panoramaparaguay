@@ -29,7 +29,7 @@ $noticias = app_db()->all(
                AND a.system_09_estado = 1
              ORDER BY a.system_09_destacado DESC, a.system_09_posicion ASC, a.id_system_09 ASC
              LIMIT 1) AS imagen
-     FROM system_10_noticias n
+     FROM system_10_textos n
      WHERE n.rela_system_06 = ?
        AND $consultaEstado
        AND (n.system_10_publicacion IS NULL OR n.system_10_publicacion <= NOW())

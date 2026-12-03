@@ -20,7 +20,7 @@ if ($id === false || !in_array($accion, ['estado', 'eliminar'], true)) {
 $configuracion = app_db()->one('SELECT rela_system_06 FROM system_08_configuracion LIMIT 1');
 $idSala = (int) ($configuracion['rela_system_06'] ?? 0);
 $noticia = app_db()->one(
-    'SELECT id_system_10, system_10_estado FROM system_10_noticias
+    'SELECT id_system_10, system_10_estado FROM system_10_textos
      WHERE id_system_10 = ? AND rela_system_06 = ? LIMIT 1',
     'ii',
     [(int) $id, $idSala]
@@ -31,7 +31,7 @@ if ($noticia === null) {
 
 if ($accion === 'eliminar') {
     app_db()->execute(
-        'DELETE FROM system_10_noticias WHERE id_system_10 = ? AND rela_system_06 = ?',
+        'DELETE FROM system_10_textos WHERE id_system_10 = ? AND rela_system_06 = ?',
         'ii',
         [(int) $id, $idSala]
     );
@@ -41,7 +41,7 @@ if ($accion === 'eliminar') {
 
 $nuevoEstado = (int) $noticia['system_10_estado'] === 1 ? 0 : 1;
 app_db()->execute(
-    'UPDATE system_10_noticias SET system_10_estado = ? WHERE id_system_10 = ? AND rela_system_06 = ?',
+    'UPDATE system_10_textos SET system_10_estado = ? WHERE id_system_10 = ? AND rela_system_06 = ?',
     'iii',
     [$nuevoEstado, (int) $id, $idSala]
 );

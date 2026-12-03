@@ -32,4 +32,4 @@ ALTER TABLE system_09_archivero
         ON UPDATE CASCADE ON DELETE SET NULL;
 
 -- rela_system_10 queda indexada. Su clave foránea se agregará cuando exista
--- system_10_noticias, evitando crear una dependencia hacia una tabla inexistente.
+-- system_10_textos, evitando crear una dependencia hacia una tabla inexistente.
